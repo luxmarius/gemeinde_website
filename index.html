@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemeinde Oberbruck</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --green: #005c37;
+      --green-dark: #024d30;
+      --accent: #b50000;
+      --light: #f5f5f5;
+      --text: #333333;
+      --max-width: 1100px;
+      --blue: #1d74d8;
+      --blue-dark: #114a8f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .top-bar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .top-info {
+      text-align: right;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      background: var(--green-dark);
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.4rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-inner a {
+      padding: 0.3rem 0.4rem;
+      border-radius: 2px;
+    }
+
+    .nav-inner a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .main-layout {
+      max-width: var(--max-width);
+      margin: 1.5rem auto 2rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero {
+      background: var(--light);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .hero p {
+      margin: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      max-height: 260px;
+      object-fit: cover;
+      border: 1px solid #dddddd;
+    }
+
+    .badges {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 3px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      flex: 1 1 180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge span {
+      font-weight: 500;
+    }
+
+    .badge small {
+      font-size: 0.8rem;
+      color: #777777;
+    }
+
+    .section {
+      margin-top: 1.8rem;
+    }
+
+    .section h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .section > p {
+      font-size: 0.9rem;
+      margin: 0 0 0.8rem;
+      color: #555555;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .card h3 {
+      margin: 0.1rem 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .card time {
+      display: block;
+      font-size: 0.8rem;
+      color: #777777;
+      margin-bottom: 0.2rem;
+    }
+
+    .card p {
+      margin: 0.3rem 0;
+    }
+
+    /* Slider / Karussell */
+    .slider-section {
+      margin-top: 2rem;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid #dddddd;
+      background: #000000;
+    }
+
+    .slide {
+      display: none;
+      position: relative;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.6rem 0.8rem;
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .slider-controls button {
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .slider-controls button:hover {
+      background: #f0f0f0;
+    }
+
+    .sidebar .box {
+      background: #fafafa;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .event-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .event-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Kontaktformular */
+    .contact-form label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      margin-bottom: 0.6rem;
+      border-radius: 3px;
+      border: 1px solid #cccccc;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .contact-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 3px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: var(--green-dark);
+    }
+
+    footer {
+      background: #eeeeee;
+      border-top: 1px solid #cccccc;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.2rem 1rem 0.6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .footer-column h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-bottom {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.6rem 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid #d5d5d5;
+    }
+
+    /* Barrierefrei-Widget rechts */
+    .access-widget {
+      position: fixed;
+      right: 1rem;
+      top: 40%;
+      z-index: 2000;
+      font-size: 0.9rem;
+    }
+
+    .access-toggle-button {
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 2px solid var(--blue);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .access-toggle-button span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .access-toggle-button small {
+      font-size: 0.55rem;
+      opacity: 0.8;
+    }
+
+    .access-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      transform: translateX(110%);
+      width: 260px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #d0d0d0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      padding: 0.9rem;
+      transition: transform 0.2s ease-out;
+    }
+
+    .access-panel.open {
+      transform: translateX(0);
+    }
+
+    .access-panel-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .access-panel-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .access-panel p {
+      margin: 0.2rem 0 0.8rem;
+      font-size: 0.85rem;
+      color: #444444;
+    }
+
+    .btn-primary-small {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-small:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Modal / Popup */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 640px;
+      width: 95%;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .modal-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Kalender-Grid */
+    .calendar {
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      padding: 0.7rem;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+      color: #555555;
+    }
+
+    .calendar-times {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    .time-slot {
+      padding: 0.35rem 0.2rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      text-align: center;
+      cursor: default;
+      background: #f3f3f3;
+      color: #777777;
+    }
+
+    .time-slot.available {
+      background: var(--blue);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .time-slot.available:hover {
+      background: var(--blue-dark);
+    }
+
+    .time-slot.selected {
+      background: var(--blue-dark);
+      border-color: #0b2f5f;
+    }
+
+    /* Formular im Modal */
+    .booking-form label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .booking-form input,
+    .booking-form textarea {
+      width: 100%;
+      padding: 0.35rem 0.45rem;
+      margin-bottom: 0.5rem;
+      border-radius: 3px;
+      border: 1px solid #cccccc;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .booking-form textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .booking-form .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      margin: 0.3rem 0 0.6rem;
+    }
+
+    .booking-form button {
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 3px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .booking-form button:hover {
+      background: var(--green-dark);
+    }
+
+    .booking-status {
+      margin-top: 0.5rem;
+      min-height: 1.1rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #cccccc;
+      border-top-color: var(--green);
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    .spinner.visible {
+      display: inline-block;
+    }
+
+    .status-success {
+      color: var(--green);
+      display: none;
+    }
+
+    .status-success.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .status-success-symbol {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .field-error {
+      border-color: var(--accent) !important;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .top-info {
+        text-align: left;
+      }
+
+      .access-widget {
+        right: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="top-bar">
+    <div class="logo">
+      <div class="logo-mark">OB</div>
+      <div class="logo-text">
+        <strong>Gemeinde Oberbruck</strong>
+        <span>Landkreis Oberwald</span>
+      </div>
+    </div>
+    <div class="top-info">
+      <div>4 °C · Bewölkt</div>
+      <div>Donnerstag, 20. November 2025</div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#">Ortsinformationen</a>
+      <a href="#">Bürgerservice &amp; Politik</a>
+      <a href="#">Leben in Oberbruck</a>
+      <a href="#">Freizeit &amp; Vereine</a>
+      <a href="#">Veranstaltungen</a>
+      <a href="#">Rathaus &amp; Kontakt</a>
+      <a href="#">Suche</a>
+    </div>
+  </nav>
+</header>
+
+<main class="main-layout">
+  <!-- Linke Spalte -->
+  <div>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Herzlich willkommen in der Gemeinde Oberbruck</h1>
+          <p>
+            Wir freuen uns, Sie auf der Internetseite unserer Gemeinde begrüßen zu dürfen.
+            Oberbruck ist eine lebendige Landgemeinde mit aktiven Vereinen, moderner Infrastruktur
+            und viel Natur vor der Haustür.
+          </p>
+          <p>
+            Auf diesen Seiten finden Sie aktuelle Bekanntmachungen, Veranstaltungen und Informationen
+            rund um Rathaus, Bürgerservice und das Leben vor Ort.
+          </p>
+
+          <div class="badges">
+            <div class="badge">
+              <div>
+                <span>Was erledige ich wo?</span><br>
+                <small>Alle Dienstleistungen im Überblick</small>
+              </div>
+              <div>›</div>
+            </div>
+
+            <div class="badge">
+              <div>
+                <span>Bürgerservice online</span><br>
+                <small>Formulare &amp; Anträge</small>
+              </div>
+              <div>›</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://images.pexels.com/photos/460672/pexels-photo-460672.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rathaus der Gemeinde Oberbruck">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Aktuelle Nachrichten und Bekanntmachungen</h2>
+      <p>Hier informieren wir Sie über wichtige Mitteilungen aus Rathaus, Vereinen und Einrichtungen.</p>
+      <div class="cards">
+        <article class="card">
+          <time datetime="2025-11-19">19.11.2025 · Amtliche Bekanntmachung</time>
+          <h3>Sitzung des Gemeinderates am 25. November 2025</h3>
+          <p>Die nächste öffentliche Sitzung des Gemeinderates findet am Dienstag, 25. November 2025, um 19:30 Uhr im Sitzungssaal des Rathauses statt.</p>
+        </article>
+
+        <article class="card">
+          <time datetime="2025-11-17">17.11.2025 · Aktuelles</time>
+          <h3>Vollsperrung der Brückenstraße</h3>
+          <p>Aufgrund von Instandsetzungsarbeiten ist die Brückenstraße vom 22. bis 24. November ganztägig für den Durchgangsverkehr gesperrt.</p>
+        </article>
+
+        <article class="card">
+          <time datetime="2025-11-10">10.11.2025 · Aktuelles</time>
+          <h3>Eröffnung des neuen Bürgerparks</h3>
+          <p>Mit einem kleinen Festakt wurde der neu gestaltete Bürgerpark am Oberbrucker Weiher eröffnet. Spiel- und Sitzgelegenheiten laden zum Verweilen ein.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section slider-section">
+      <h2>Impressionen aus Oberbruck</h2>
+      <p>Einblicke in unsere Gemeinde – Plätze, Wege und Natur rund um Oberbruck.</p>
+      <div class="slider" id="slider">
+        <div class="slide active">
+          <img src="https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Marktplatz der Gemeinde Oberbruck im Abendlicht">
+          <div class="slide-caption">Marktplatz im Abendlicht</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/236047/pexels-photo-236047.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rathausplatz mit Brunnen in Oberbruck">
+          <div class="slide-caption">Rathausplatz mit Brunnen</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/462331/pexels-photo-462331.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Wanderweg im Oberbrucker Gemeindewald">
+          <div class="slide-caption">Wanderweg im Gemeindewald</div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button type="button" class="slider-prev" aria-label="Vorheriges Bild">‹</button>
+        <button type="button" class="slider-next" aria-label="Nächstes Bild">›</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Rechte Spalte / Sidebar -->
+  <aside class="sidebar">
+    <section class="box">
+      <h2>Veranstaltungen</h2>
+      <ul class="event-list">
+        <li>21.11. · 18:00 Uhr · Lichterabend am Weiher</li>
+        <li>23.11. · 10:00 Uhr · Herbstwanderung des SV Oberbruck</li>
+        <li>27.11. · 19:00 Uhr · Jahreskonzert des Musikvereins</li>
+        <li>30.11. · 14:00 Uhr · Adventsmarkt am Rathausplatz</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2>Kontakt Rathaus Oberbruck</h2>
+      <p><strong>Gemeinde Oberbruck</strong><br>
+        Rathausplatz 1<br>
+        85399 Oberbruck<br>
+        Tel.: 08165 / 1234-0<br>
+        E-Mail: <a href="mailto:poststelle@oberbruck.de">poststelle@oberbruck.de</a>
+      </p>
+      <p><strong>Öffnungszeiten Rathaus</strong><br>
+        Montag bis Freitag: 08:00 – 12:00 Uhr<br>
+        Donnerstag zusätzlich: 14:00 – 18:00 Uhr
+      </p>
+    </section>
+
+    <section class="box">
+      <h2>Kontaktformular</h2>
+      <form class="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Ihr Name">
+
+        <label for="email">E-Mail</label>
+        <input type="email" id="email" name="email" placeholder="Ihre E-Mail-Adresse">
+
+        <label for="message">Nachricht</label>
+        <textarea id="message" name="message" placeholder="Ihr Anliegen an die Gemeinde Oberbruck"></textarea>
+
+        <button type="submit">Nachricht senden</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-column">
+      <h3>Gemeinde Oberbruck</h3>
+      <p>
+        Rathausplatz 1<br>
+        85399 Oberbruck<br>
+        Tel.: 08165 / 1234-0<br>
+        E-Mail: <a href="mailto:poststelle@oberbruck.de">poststelle@oberbruck.de</a>
+      </p>
+    </div>
+    <div class="footer-column">
+      <h3>Service &amp; Infos</h3>
+      <ul class="footer-links">
+        <li><a href="#">Bürgerservice A–Z</a></li>
+        <li><a href="#">Abfallkalender</a></li>
+        <li><a href="#">Mitteilungsblatt</a></li>
+        <li><a href="#">Notruf- &amp; Bereitschaftsdienste</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Rathaus &amp; Öffnungszeiten</h3>
+      <p>
+        Montag bis Freitag: 08:00 – 12:00 Uhr<br>
+        Donnerstag zusätzlich: 14:00 – 18:00 Uhr
+      </p>
+      <p>
+        Termine nach Vereinbarung sind möglich.
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Gemeinde Oberbruck</div>
+    <div>
+      <a href="#">Impressum</a> ·
+      <a href="#">Datenschutz</a> ·
+      <a href="#">Barrierefreiheit</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Barrierefrei-Widget -->
+<div class="access-widget" aria-live="polite">
+  <div class="access-toggle-button" id="accessToggle" title="Gebärdensprach-Angebot öffnen">
+    <span>Lend<br>ZweiHände</span>
+    <small>Info</small>
+  </div>
+  <div class="access-panel" id="accessPanel">
+    <div class="access-panel-title">
+      <div class="access-panel-logo">L2H</div>
+      <span>Barrierefreie Sprechstunde</span>
+    </div>
+    <p>Nutzen Sie unseren Gebärdensprach-Service, um eine barrierefreie Sprechstunde im Rathaus zu buchen.</p>
+    <button type="button" class="btn-primary-small" id="openBooking">Barrierefreie Sprechstunde buchen</button>
+  </div>
+</div>
+
+<!-- Modal für Buchung -->
+<div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="bookingTitle">Barrierefreie Sprechstunde buchen</h2>
+      <button type="button" class="modal-close" id="bookingClose" aria-label="Schließen">×</button>
+    </div>
+    <div class="modal-layout">
+      <div>
+        <div class="calendar">
+          <div class="calendar-header">
+            <span>November</span>
+            <span>08:00 – 17:00 Uhr</span>
+          </div>
+          <div class="calendar-days">
+            <div>Montag</div>
+            <div>Dienstag</div>
+            <div>Mittwoch</div>
+            <div>Donnerstag</div>
+            <div>Freitag</div>
+          </div>
+          <div class="calendar-times">
+            <!-- Zeile 08:00 -->
+            <div class="time-slot">08:00</div>
+            <div class="time-slot available" data-slot="di-08">08:00</div>
+            <div class="time-slot">08:00</div>
+            <div class="time-slot available" data-slot="do-08">08:00</div>
+            <div class="time-slot">08:00</div>
+            <!-- Zeile 09:00 -->
+            <div class="time-slot available" data-slot="mo-09">09:00</div>
+            <div class="time-slot">09:00</div>
+            <div class="time-slot available" data-slot="mi-09">09:00</div>
+            <div class="time-slot">09:00</div>
+            <div class="time-slot available" data-slot="fr-09">09:00</div>
+            <!-- Zeile 10:00 -->
+            <div class="time-slot">10:00</div>
+            <div class="time-slot available" data-slot="di-10">10:00</div>
+            <div class="time-slot">10:00</div>
+            <div class="time-slot available" data-slot="do-10">10:00</div>
+            <div class="time-slot">10:00</div>
+            <!-- Zeile 11:00 -->
+            <div class="time-slot available" data-slot="mo-11">11:00</div>
+            <div class="time-slot">11:00</div>
+            <div class="time-slot available" data-slot="mi-11">11:00</div>
+            <div class="time-slot">11:00</div>
+            <div class="time-slot available" data-slot="fr-11">11:00</div>
+            <!-- Zeile 14:00 -->
+            <div class="time-slot">14:00</div>
+            <div class="time-slot available" data-slot="di-14">14:00</div>
+            <div class="time-slot">14:00</div>
+            <div class="time-slot available" data-slot="do-14">14:00</div>
+            <div class="time-slot">14:00</div>
+            <!-- Zeile 16:00 -->
+            <div class="time-slot available" data-slot="mo-16">16:00</div>
+            <div class="time-slot">16:00</div>
+            <div class="time-slot available" data-slot="mi-16">16:00</div>
+            <div class="time-slot">16:00</div>
+            <div class="time-slot available" data-slot="fr-16">16:00</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form class="booking-form" id="bookingForm">
+          <label for="bookingName">Name</label>
+          <input type="text" id="bookingName" name="bookingName" placeholder="Ihr Name">
+
+          <label for="bookingEmail">E-Mail-Adresse</label>
+          <input type="email" id="bookingEmail" name="bookingEmail" placeholder="Ihre E-Mail-Adresse">
+
+          <label for="bookingTopic">Anliegen</label>
+          <textarea id="bookingTopic" name="bookingTopic" placeholder="Kurzbeschreibung Ihres Anliegens"></textarea>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="bookingPrivacy" name="bookingPrivacy">
+            <label for="bookingPrivacy">Ich akzeptiere die Datenschutzbestimmungen.</label>
+          </div>
+
+          <button type="submit" id="bookingSubmit">Termin buchen</button>
+
+          <div class="booking-status" id="bookingStatus">
+            <div class="spinner" id="bookingSpinner"></div>
+            <div class="status-success" id="bookingSuccess">
+              <div class="status-success-symbol">✓</div>
+              <span>Ihre Anfrage wurde erfolgreich abgeschickt. Sie erhalten eine Bestätigung per E-Mail.</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Slider
+    const slider = document.querySelector('#slider');
+    if (slider) {
+      const slides = slider.querySelectorAll('.slide');
+      const prevBtn = document.querySelector('.slider-prev');
+      const nextBtn = document.querySelector('.slider-next');
+      let index = 0;
+
+      function showSlide(i) {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === i);
+        });
+      }
+
+      function next() {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+      }
+
+      function prev() {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+      }
+
+      if (nextBtn) nextBtn.addEventListener('click', next);
+      if (prevBtn) prevBtn.addEventListener('click', prev);
+
+      setInterval(next, 6000);
+    }
+
+    // Barrierefrei-Widget / Modal
+    const accessToggle = document.getElementById('accessToggle');
+    const accessPanel = document.getElementById('accessPanel');
+    const openBooking = document.getElementById('openBooking');
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingClose = document.getElementById('bookingClose');
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingSpinner = document.getElementById('bookingSpinner');
+    const bookingSuccess = document.getElementById('bookingSuccess');
+    const bookingStatus = document.getElementById('bookingStatus');
+
+    if (accessToggle && accessPanel) {
+      accessToggle.addEventListener('click', function() {
+        accessPanel.classList.toggle('open');
+      });
+    }
+
+    function openModal() {
+      if (bookingModal) {
+        bookingModal.classList.add('open');
+        bookingSuccess.classList.remove('visible');
+        bookingSpinner.classList.remove('visible');
+      }
+    }
+
+    function closeModal() {
+      if (bookingModal) {
+        bookingModal.classList.remove('open');
+      }
+    }
+
+    if (openBooking) {
+      openBooking.addEventListener('click', function() {
+        openModal();
+      });
+    }
+
+    if (bookingClose) {
+      bookingClose.addEventListener('click', function() {
+        closeModal();
+      });
+    }
+
+    if (bookingModal) {
+      bookingModal.addEventListener('click', function(e) {
+        if (e.target === bookingModal) {
+          closeModal();
+        }
+      });
+    }
+
+    // Slots-Logik
+    const slots = document.querySelectorAll('.time-slot.available');
+    let selectedSlot = null;
+
+    slots.forEach(slot => {
+      slot.addEventListener('click', function() {
+        if (selectedSlot) {
+          selectedSlot.classList.remove('selected');
+        }
+        selectedSlot = slot;
+        slot.classList.add('selected');
+      });
+    });
+
+    // Buchung / Dummy-Logik
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nameField = document.getElementById('bookingName');
+        const emailField = document.getElementById('bookingEmail');
+        const topicField = document.getElementById('bookingTopic');
+        const privacyField = document.getElementById('bookingPrivacy');
+
+        let valid = true;
+
+        [nameField, emailField, topicField].forEach(field => {
+          if (!field.value.trim()) {
+            field.classList.add('field-error');
+            valid = false;
+          } else {
+            field.classList.remove('field-error');
+          }
+        });
+
+        if (!privacyField.checked) {
+          privacyField.classList.add('field-error');
+          valid = false;
+        } else {
+          privacyField.classList.remove('field-error');
+        }
+
+        if (!selectedSlot) {
+          if (bookingStatus) {
+            bookingStatus.setAttribute('aria-live', 'assertive');
+          }
+          alert('Bitte wählen Sie einen verfügbaren Termin-Slot aus.');
+          valid = false;
+        }
+
+        if (!valid) {
+          return;
+        }
+
+        if (bookingSpinner && bookingSuccess) {
+          bookingSpinner.classList.add('visible');
+          bookingSuccess.classList.remove('visible');
+
+          setTimeout(function() {
+            bookingSpinner.classList.remove('visible');
+            bookingSuccess.classList.add('visible');
+            // Hide all other modal content
+            const modal = document.querySelector('#bookingModal .modal');
+            const header = modal.querySelector('.modal-header');
+            const layout = modal.querySelector('.modal-layout');
+            if (header) header.style.display = 'none';
+            if (layout) layout.style.display = 'none';
+          }, 1000);
+        }
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
